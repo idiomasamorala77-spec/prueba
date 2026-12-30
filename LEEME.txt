@@ -1,0 +1,93 @@
+VERSIÓN DE DESARROLLO 4.0 ALFA 3 — NO PUBLICAR
+Mantiene los cambios de alfa 1 (repaso separado del dominio lector) y alfa 2 (Texto completo, Una frase, Escucha sin texto).
+En Una frase y Escucha sin texto puedes valorar voluntariamente la comprensión: No la entendí, En parte o La entendí. En escucha se habilita tras completar la reproducción de la voz del dispositivo, antes de revelar; la reproducción continua avanza sin esperar a una valoración. No es una prueba de nivel MCER ni una corrección automática. El texto se puede haber visto antes; se distinguen ayudas registradas en el intento, no se detecta el uso de ayudas externas.
+La Academia muestra el resumen de los últimos 7 días, separado de Anki. Se guardan localmente hasta 10 000 valoraciones recientes (sin almacenar nuevas copias de las frases, texto ni origen), incluidas en la copia JSON; merge por identificador para evitar duplicados. Si falla el guardado, exporta copia JSON. No se modifican los niveles ni estados de vocabulario.
+Pruebas: 66 escenarios de repaso, 10 de modos de estudio y 10 de comprensión con DOM y TTS simulados. Falta prueba real de navegador e iPad; no instalar sustituyendo 3.2.8. Las instrucciones siguientes corresponden a la versión estable anterior.
+
+MI LECTOR DE INGLÉS 3.2.8 — Marcado por fragmentos y series
+Actualización para GitHub Pages
+
+ANTES DE ACTUALIZAR: desde el lector actual, exporta la copia de seguridad JSON completa de tu vocabulario, biblioteca y academia. No borres los datos del navegador.
+
+INSTALACIÓN
+1. Descomprime el ZIP en tu ordenador.
+2. En la raíz del repositorio GitHub, sube TODOS los archivos extraídos y la carpeta ocr intacta, reemplazando los anteriores. La carpeta ocr debe quedar al mismo nivel que index.html. Si GitHub no acepta arrastrar carpetas, crea la carpeta ocr mediante Add file y sube su contenido dentro.
+3. No subas únicamente el ZIP: GitHub Pages no lo descomprime.
+4. Si necesitas configurar Pages: Settings > Pages > Deploy from a branch > main > /(root).
+5. Espera al despliegue. Abre https://idiomasamorala77-spec.github.io/lectorenglish.github.io/ y recarga.
+6. Comprueba que la cabecera indica 3.2.8 y «Marcar varias» permite seleccionar un solo fragmento. Si la aplicación de la pantalla de inicio del iPad sigue mostrando la anterior, ábrela conectado a internet y recarga; prueba también desde Safari.
+7. Si no aparecen tus datos, restaura la copia JSON desde el lector. No borres almacenamiento del navegador sin una copia comprobada.
+
+OCR DE SUBTÍTULOS — CONSULTA RÁPIDA (3.2.3)
+- Pausa el vídeo en el subtítulo. En iPad, haz una captura de pantalla y pulsa «Elegir captura». En ordenador puedes elegir la captura, pegarla directamente o usar «Capturar pantalla» si el navegador permite compartir pantalla.
+- El reconocimiento local se inicia automáticamente. Toca una palabra del resultado y consulta su traducción, IPA y estado. Corrige el texto directamente: las palabras se actualizan mientras escribes.
+- Si no quieres hacer una captura, escribe o pega una palabra o frase. Pulsa «Nueva frase» para limpiar la anterior y «Continuar vídeo» para seguir cuando el reproductor esté disponible.
+- El lector estima una zona de subtítulos según las proporciones de la captura. Si la confianza es baja, puede intentar la imagen completa. Si detecta texto incorrecto, abre «Ajustar zona del subtítulo», elige una zona o dibuja el recuadro y vuelve a leerlo. No garantiza distinguir los subtítulos de otros textos de una pantalla completa.
+- La ficha conserva la asociación al vídeo y el momento disponible al cargar la captura. Si fue tomada en otro momento, corrige el tiempo en «Origen y momento del subtítulo».
+- La captura es temporal, se procesa localmente y no se almacena en la biblioteca ni se envía al motor OCR externo. La traducción automática sí puede enviar las palabras o el texto solicitado a los proveedores existentes del lector.
+- Para usar OCR, abre la aplicación mediante HTTPS (GitHub Pages). Conserva la carpeta ocr. La primera carga utiliza los archivos incluidos.
+- No se puede extraer una captura del reproductor de YouTube automáticamente desde una página estática: se necesita una imagen aportada por el usuario o permiso de compartir pantalla. El reproductor YouTube y la importación automática de subtítulos siguen dependiendo de sus permisos y disponibilidad.
+- Pruebas: reconocimiento real de una imagen sintética en Chromium, palabras interactivas inmediatamente al escribir, consulta de ficha, nueva frase y diseño en 390/820/1280 px. No se verificó un iPad físico ni la captura directa con permiso de pantalla real.
+- Si tienes instalada 3.2.2, basta con reemplazar index.html, manifest.webmanifest y sw.js. Conserva todos los demás archivos, especialmente ocr.
+
+Conserva las licencias y la carpeta ocr; el paquete incluye el motor Tesseract.js y los datos de inglés.
+
+NOVEDAD 3.2.1 — FORMATO DE LECTURA
+En Lector > Formato, elige Líneas originales (valor inicial), Frase por frase o Párrafos continuos. Los saltos del texto pegado se conservan; el contenido guardado no cambia. El formato elegido se recuerda. Los nuevos marcadores guardan también una posición de caracteres para recuperar la lectura al cambiar de formato. Si ya tienes instalada la versión 3.2.0, solo han cambiado index.html, manifest.webmanifest y sw.js (además de esta guía). Mantén la carpeta ocr.
+Prueba: texto aportado de 364 líneas, las 364 coinciden con el original; 1014 frases detectadas. Comprobación en Chromium de siete resoluciones, conservación de posición y recarga. La división de frases es automática; líneas originales conserva las intervenciones tal como se pegaron.
+
+NOVEDAD 3.2.2 — SUBTÍTULOS SIN YOUTUBE
+- En Lector, pulsa «Importar subtítulos SRT / VTT». En Vídeos, pulsa «Abrir SRT / VTT sin YouTube». Selecciona tu archivo local. No hace falta enlace, película ni conexión para leerlo; los subtítulos se abren en el Lector, con las palabras seleccionables y los tiempos conservados.
+- También funciona la importación manual de Vídeos con el enlace vacío. Si hay un enlace válido, la importación manual sigue asociando el texto al vídeo de YouTube. El botón independiente funciona incluso si ya hay un enlace.
+- Para reproducir la película, abre «Audio, vídeo y subtítulos sincronizados» en Lector y elige tu archivo multimedia local. El lector no incluye ni descarga películas.
+- Para ver cada fragmento por separado, selecciona «Líneas originales» en Formato.
+- Admite SRT/VTT en UTF-8, UTF-16 con BOM y Windows-1252; informa cuando un archivo no contiene fragmentos válidos. La biblioteca conserva los tiempos de los subtítulos.
+- Pruebas en Chromium con el SRT real aportado: 2.259 fragmentos y 2.259 bloques visibles en Líneas originales, recuperación después de recargar, diseño en 390/820/1280 px, VTT y dos codificaciones adicionales. Se comprobó también que la carga manual asociada a YouTube conserva sus fragmentos; no se probó la reproducción real de YouTube ni un iPad físico.
+- Si ya tienes instalada la versión 3.2.1, basta reemplazar index.html, manifest.webmanifest y sw.js. Conserva todos los demás archivos, especialmente ocr.
+
+NOVEDAD 3.2.4 — PRONUNCIACIÓN NATURAL
+- La lectura transforma internamente las palabras en mayúsculas a minúsculas antes de enviarlas a la voz, sin tocar el texto visible, el vocabulario, los archivos importados ni las tarjetas de Anki.
+- Se preservan el pronombre I y contracciones como I’M, I’VE, I’LL. Se conserva una lista de siglas comunes (BBC, UK, USA, NHS, PDF, etc.) y las siglas con puntos. Las siglas ambiguas como WHO o US se interpretan preferentemente como palabras normales en textos en mayúsculas; no se puede distinguir perfectamente el significado sin contexto.
+- La corrección se aplica a la pronunciación de una palabra, la frase, la lectura continua, el vocabulario, los subtítulos y la academia.
+- En la ficha se añadió «Escuchar» junto a Traducción / Significado, con voz en español (prioridad es-ES si está disponible). El altavoz de la cabecera continúa leyendo inglés.
+- «Probar voz» ahora usa una frase en mayúsculas para verificar el comportamiento en cada dispositivo.
+- Se verificaron 22 casos de normalización y el texto entregado al sintetizador mediante pruebas con voces simuladas. El sonido real depende del motor y de la voz instalados; no se probó en un iPad físico.
+- Si ya tienes 3.2.3, basta con reemplazar index.html, manifest.webmanifest y sw.js. Conserva los demás archivos, especialmente ocr. Haz una copia de seguridad JSON antes de actualizar.
+
+NOVEDAD 3.2.5 — REPRODUCTOR DE FRASES
+- En Lector, la barra «Escucha por frases» permanece fija en la parte inferior mientras te desplazas.
+- «Desde aquí» reproduce la frase que se encuentra en la posición visible de lectura, sin subir al comienzo. «Escuchar» reproduce o repite la frase seleccionada. «Anterior» y «Siguiente» avanzan o retroceden y reproducen directamente.
+- «Continua» reproduce las frases sucesivas, «Parar» cancela la reproducción. Se resalta la frase activa y el texto se desplaza para mantenerla visible cuando hace falta.
+- «Reducir» oculta la vista previa de la frase pero conserva los botones; «Ampliar» recupera la vista previa.
+- Los ajustes de voz, velocidad, interlineado y anchura están en «Ajustes de voz y lectura» en la parte superior. La barra funciona también en modo concentración y modo oscuro.
+- En pantallas estrechas se oculta temporalmente mientras se consulta la ficha de una palabra o se escribe en un campo para evitar interferencias. Reaparece al cerrar la ficha o salir del campo.
+- Pruebas en Chromium con lectura sintética de 200 frases, inicio desde posición de lectura, navegación, repetición, escucha continua simulada, parada, tamaños 320/390/820/1024/1280/1920 px, modo oscuro y conservación de la visibilidad al final del texto. No se verificó un iPad físico ni el sonido real de sus voces.
+- Si tienes instalada 3.2.4, sustituye index.html, manifest.webmanifest y sw.js. Conserva los demás archivos, especialmente ocr. Haz una copia JSON de seguridad antes de actualizar.
+
+NOVEDAD 3.2.6 — CONCENTRACIÓN SIN SUBIR Y BAJAR
+- Al activar Concentración, las herramientas de lectura quedan fijas bajo la cabecera mientras te desplazas: tamaño de letra, fondo, formato, selección de expresiones, marcado múltiple y salida del modo.
+- «Más herramientas» abre los demás controles sin volver arriba: escuchar contexto, parar, guardar en biblioteca, marcador, importación local, navegación del libro, ajustes de voz y lectura y medios sincronizados. «Menos herramientas» vuelve a liberar espacio.
+- La barra inferior «Escucha por frases» sigue disponible. El sistema tiene en cuenta la barra superior para resaltar la frase y empezar desde el punto de lectura visible.
+- Se conserva la posición de lectura al cambiar letra, formato, anchura, interlineado o al salir de concentración. En ordenador también se muestra la ficha de palabra en un panel temporal durante concentración.
+- Se comprobó en Chromium con una lectura sintética de 200 frases, desplazamiento largo, cambio de tamaño, apertura y cierre de herramientas, selección de expresiones y marcado, navegación por frases con voces simuladas, ficha, modo oscuro y salida de concentración. Se probaron seis anchuras de 320 a 1920 px. No se verificó un iPad físico ni el sonido real.
+- Si tienes instalada 3.2.5, basta sustituir index.html, manifest.webmanifest y sw.js. Conserva los demás archivos, especialmente ocr. Haz una copia JSON de seguridad antes de actualizar.
+
+
+NOVEDAD 3.2.7 — TRADUCCIÓN Y DICCIONARIOS
+- En la ficha de una palabra, junto al significado, abre Google Traductor para la palabra o para la frase de contexto, o WordReference para consultar sus acepciones. Las páginas se abren en otra pestaña. También hay enlaces en Vocabulario y en la ficha rápida.
+- La traducción automática predeterminada sigue usando MyMemory, ahora con validación de errores, cuotas y resultados vacíos, alternativas exactas cuando están disponibles y caché nueva. Si el resultado coincide con el original, pide confirmación. La traducción manual no se sobrescribe por una petición pendiente o fallida. Las traducciones guardadas se conservan.
+- WordReference se consulta en su propia web: no se extrae su contenido automáticamente. Google Traductor tampoco se lee automáticamente desde su web.
+- Opcional: en Copia de seguridad / herramientas, configura la dirección HTTPS de tu propio servicio de traducción conectado a Google Cloud Translation. No se incluye ni despliega dicho servidor. El servicio debe autenticar Google en el servidor, limitar el uso, permitir CORS para el origen del lector y aceptar POST JSON con q, source (en), target (es), format (text). Respuesta esperada: {"data":{"translations":[{"translatedText":"texto"}]}} o {"translatedText":"texto"}. No introduzcas claves ni credenciales en el lector ni en la URL. La dirección se mantiene únicamente durante la sesión. En caso de fallo recurre a MyMemory. La aplicación envía el texto solicitado al servicio correspondiente.
+- Pruebas en Chromium con respuestas simuladas: traducción correcta, alternativas, enlaces, caché, cuota agotada, coincidencias ambiguas, conservación de significado manual, contrato del servidor Google y alternativa MyMemory, marcado múltiple y anchuras 390/820/1280 px. No se verificaron peticiones reales a los proveedores, ni un iPad físico.
+- Si tienes instalada 3.2.6, basta reemplazar index.html, manifest.webmanifest y sw.js. Conserva todos los demás archivos, especialmente ocr. Haz una copia JSON de seguridad antes de actualizar.
+
+
+NOVEDAD 3.2.8 — MARCADO POR FRAGMENTOS Y SERIES
+- Pulsa «Marcar varias» y toca una palabra del fragmento que quieras estudiar. Un marco naranja delimita el bloque (línea, frase o párrafo según el formato de lectura). Toca las demás palabras desconocidas. Si quieres marcar todas las palabras del fragmento como aprendidas, desmarca la primera palabra pulsándola otra vez.
+- Los botones aparecen inmediatamente debajo. «Aprendiendo» guarda las seleccionadas; «Guardar selección y resto aprendido» también marca como aprendidas las restantes palabras nuevas del fragmento. Si no quedan seleccionadas, el botón se llama «El resto del fragmento ya me lo sé». No marca las palabras nuevas de otros fragmentos ni cambia los estados de las palabras que ya estaban guardadas y no has seleccionado.
+- Si queda una selección pendiente, no se puede cambiar de fragmento accidentalmente. Después de guardar, toca el siguiente fragmento. Salir cancela la selección pendiente; al cambiar de formato o texto se reinicia. El vocabulario sigue siendo global: una misma forma guardada aparece con su estado en cualquier lectura.
+- En Vídeos > Series y películas, escribe el título de la serie o película y, si procede, la temporada y episodio. «Buscar en Forever Dreaming» abre una búsqueda de Google limitada al dominio de Forever Dreaming; «Ver catálogo» abre directamente el sitio. No descarga transcripciones ni elude restricciones. Busca, selecciona y pega únicamente texto que puedas utilizar.
+- En «Pegar transcripción y guardar para estudiar» puedes registrar los enlaces de origen y del episodio en HBO Max. Introduce el diálogo (no se cambian sus líneas internas) y abre el lector. El episodio se guarda en la biblioteca con los enlaces validados. El enlace de HBO Max se guarda sin parámetros de consulta ni fragmento, para evitar guardar tokens; algunas URL dependientes de esos datos pueden necesitar abrirse directamente en la plataforma.
+- «Abrir HBO Max» abre el sitio oficial o el enlace indicado, donde accedes con tu propia suscripción. No solicita credenciales, no incrusta el reproductor, no extrae subtítulos ni controla la reproducción del servicio. El diálogo pegado no se sincroniza automáticamente. Los archivos con tiempos SRT/VTT siguen disponibles aparte.
+- Pruebas en Chromium: marcado aislado por frase y cambio de formato/documento, coincidencia global de palabras repetidas, botones junto al fragmento en concentración y tema oscuro del lector, búsqueda por episodio, validación de enlaces, guardado y reapertura de un diálogo sintético, anchuras 390/820/1280 px. No se verificó un iPad físico, el acceso a una cuenta HBO Max ni la disponibilidad de episodios reales.
+- Si tienes instalada 3.2.7, basta reemplazar index.html, manifest.webmanifest y sw.js. Conserva todos los demás archivos, especialmente ocr. Haz una copia JSON de seguridad antes de actualizar.
